@@ -52,6 +52,7 @@ movie_clim_range = diff(movie_clim);
 % the behavior frame height
 m = imresize(M(:,:,1), [behavior_height NaN]);
 A = zeros(behavior_height, behavior_width + size(m,2), 'single');
+figure('WindowStyle', 'normal'); % 'truesize' can't resize a docked figure
 h = imagesc(A, [0 1]); % Images will be scaled to [0 1]
 colormap gray;
 truesize;

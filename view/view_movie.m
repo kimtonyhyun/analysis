@@ -37,7 +37,9 @@ if isempty(movie_clim)
 end
 
 nd = ndims(M);
-figure;
+% Since R2025a, new figures are docked by default (as tabs of the Figure
+% Container), and 'truesize' can't resize a docked figure
+figure('WindowStyle', 'normal');
 switch nd
     case 3 % [height x width x num_frames]       
         get_frame = @(k) M(:,:,k);
@@ -88,5 +90,3 @@ while (num_playbacks <= num_repeats)
     end
     num_playbacks = num_playbacks + 1;
 end
-
-fprintf('test');
